@@ -44,8 +44,17 @@ export default function SendDocument() {
       const res = await signDocument(formData);
       console.log("Document sent for signing:", res.data);
 
-      const requestStatus = res?.data?.requests?.status;
-      if (requestStatus && requestStatus.toUpperCase() === "DRAFT") {
+      const requestStatus =
+        res?.data?.requests?.status || res?.data?.requests?.request_status;
+      const isDraft =
+        typeof requestStatus === "string" &&
+        requestStatus.toUpperCase() === "DRAFT";
+
+      if (res?.data?.manual_send_required) {
+        alert(
+          "Draft created in Zoho Sign, but your current Zoho plan does not allow sending via API. Please open Zoho Sign dashboard and send this draft manually.",
+        );
+      } else if (isDraft) {
         alert(
           "Request created as draft in Zoho Sign. Open Zoho Sign and send it manually to trigger email.",
         );
