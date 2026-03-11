@@ -136,8 +136,15 @@ export default function SendDocument() {
 
     try {
       const res = await createEmbedSignRequest(formData);
-      const { requestId: rid, actionId: aid, signUrl: url, submitBlocked, planLimited, dashboardUrl, message } =
-        res.data;
+      const {
+        requestId: rid,
+        actionId: aid,
+        signUrl: url,
+        submitBlocked,
+        planLimited,
+        dashboardUrl,
+        message,
+      } = res.data;
 
       setRequestId(rid);
       sessionStorage.setItem("zoho_sign_request_id", rid);
@@ -153,16 +160,16 @@ export default function SendDocument() {
       setSignUrl(url);
 
       if (submitBlocked) {
-        console.warn("Submit blocked by plan — embedtoken might still work on draft.");
+        console.warn(
+          "Submit blocked by plan — embedtoken might still work on draft.",
+        );
       }
 
       setFlowState(FLOW.SIGNING);
       scheduleTokenRefresh(rid);
     } catch (err) {
       const msg =
-        err.response?.data?.error ||
-        err.response?.data?.message ||
-        err.message;
+        err.response?.data?.error || err.response?.data?.message || err.message;
       handleError("Failed to create signing request: " + msg);
     }
   };
@@ -454,4 +461,3 @@ if (!document.getElementById("spin-style")) {
   s.textContent = "@keyframes spin { to { transform: rotate(360deg); } }";
   document.head.appendChild(s);
 }
-
